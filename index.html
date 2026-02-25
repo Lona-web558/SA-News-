@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA Current Affairs | 2023–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --gold: #c9a84c;
+    --gold-dim: #8a6f2e;
+    --green: #00b87c;
+    --red: #e84040;
+    --blue: #3a8cff;
+    --text: #e8e2d6;
+    --muted: #666;
+    --border: #222;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    gap: 20px;
+  }
+
+  .masthead-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+
+  .masthead-logo span { color: var(--text); font-weight: 400; }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.3)} }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    flex: 0 0 280px;
+  }
+
+  .search-bar input {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 8px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    width: 100%;
+    outline: none;
+  }
+
+  .search-bar button {
+    background: var(--gold);
+    border: none;
+    color: #000;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* ---- NAV TABS ---- */
+  .category-nav {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .category-nav::-webkit-scrollbar { display: none; }
+
+  .cat-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+
+  .cat-btn:hover { color: var(--text); }
+  .cat-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ---- TICKER ---- */
+  .ticker-wrap {
+    background: var(--gold);
+    color: #000;
+    overflow: hidden;
+    padding: 6px 0;
+  }
+
+  .ticker-label {
+    background: #000;
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 0 14px;
+    position: absolute;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .ticker-inner {
+    display: flex;
+    gap: 60px;
+    animation: ticker 60s linear infinite;
+    white-space: nowrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding-left: 120px;
+  }
+
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ---- MAIN LAYOUT ---- */
+  .app-layout {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+  }
+
+  /* ---- FEATURED HERO ---- */
+  .hero-article {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .3s;
+    margin-bottom: 24px;
+    display: flex;
+    min-height: 320px;
+  }
+
+  .hero-article:hover { border-color: var(--gold-dim); }
+
+  .hero-img {
+    width: 55%;
+    object-fit: cover;
+    min-height: 320px;
+    background: var(--surface2);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+  }
+
+  .hero-body {
+    padding: 28px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+  }
+
+  .article-cat {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .article-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .hero-excerpt {
+    font-size: 0.88rem;
+    color: #aaa;
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* ---- ARTICLE GRID ---- */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .article-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all .25s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp .5s ease both;
+  }
+
+  .article-card:hover {
+    border-color: var(--gold-dim);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .card-visual {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .card-excerpt {
+    font-size: 0.78rem;
+    color: #888;
+    line-height: 1.5;
+    flex: 1;
+    margin-bottom: 10px;
+  }
+
+  /* ---- SIDEBAR ---- */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+  .sidebar-widget {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .widget-header {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .timeline-item {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .2s;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-item:hover { background: var(--surface2); }
+
+  .tl-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 70px;
+    padding-top: 2px;
+  }
+
+  .tl-text {
+    font-size: 0.78rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* ---- DYNAMIC INDICATORS ---- */
+  .indicator-card {
+    background: var(--surface);
+    padding: 14px 12px 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background .3s;
+  }
+  .indicator-card:nth-child(even) { border-right: none; }
+  .indicator-card:nth-last-child(-n+2) { border-bottom: none; }
+
+  .ind-icon { font-size: 1.1rem; display: block; margin-bottom: 4px; }
+
+  .ind-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    display: block;
+    transition: color .4s;
+  }
+
+  .ind-val.flash-up   { color: var(--green) !important; }
+  .ind-val.flash-down { color: var(--red) !important; }
+
+  .ind-lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.56rem;
+    color: var(--muted);
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 3px;
+  }
+
+  .ind-trend {
+    font-size: .65rem;
+    font-family: 'IBM Plex Mono', monospace;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 4px;
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+  .ind-trend.up   { background: rgba(0,184,124,.12); color: var(--green); }
+  .ind-trend.down { background: rgba(232,64,64,.12);  color: var(--red); }
+  .ind-trend.flat { background: rgba(255,255,255,.05); color: var(--muted); }
+
+  .ind-sparkline {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 20px;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .sparkbar {
+    width: 4px;
+    border-radius: 1px;
+    background: var(--gold-dim);
+    transition: height .4s ease, background .4s;
+    min-height: 2px;
+  }
+
+  @keyframes flashBg { 0%{background:rgba(201,168,76,.08)} 100%{background:transparent} }
+  .indicator-card.updated { animation: flashBg .6s ease; }
+
+
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: modalIn .3s ease;
+  }
+
+  @keyframes modalIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .modal-header {
+    padding: 24px 28px 0;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 4px;
+    transition: color .2s;
+  }
+
+  .modal-close:hover { color: var(--text); }
+
+  .modal-body { padding: 24px 28px; }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  .modal-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 14px 0 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .modal-content p {
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: #bbb;
+    line-height: 1.75;
+  }
+
+  .modal-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* ---- FILTER BAR ---- */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .year-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all .2s;
+  }
+
+  .year-btn:hover, .year-btn.active {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+  }
+
+  /* ---- LOADING ---- */
+  .loading-dots { display: flex; gap: 5px; align-items: center; justify-content: center; padding: 40px; }
+  .loading-dots span {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold);
+    animation: bounce .8s infinite both;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: .12s; }
+  .loading-dots span:nth-child(3) { animation-delay: .24s; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* ---- SECTION LABEL ---- */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    .app-layout { grid-template-columns: 1fr; }
+    .hero-article { flex-direction: column; }
+    .hero-img { width: 100%; height: 200px; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .masthead { padding: 12px 16px; }
+    .search-bar { display: none; }
+    .category-nav { padding: 0 16px; }
+  }
+
+  /* Category colors */
+  .cat-politics { color: var(--red); }
+  .cat-economy { color: var(--green); }
+  .cat-society { color: var(--blue); }
+  .cat-crime { color: #ff8800; }
+  .cat-energy { color: #ffdd00; }
+  .cat-elections { color: #cc66ff; }
+  .cat-international { color: #00cccc; }
+  .cat-default { color: var(--gold); }
+
+  /* Pagination */
+  .pagination-area { display: flex; gap: 8px; justify-content: center; margin-top: 28px; }
+  .pg-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    padding: 7px 14px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all .2s;
+  }
+  .pg-btn.active, .pg-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    grid-column: 1/-1;
+  }
+  .no-results .nr-icon { font-size: 3rem; margin-bottom: 14px; }
+
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 40px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="masthead">
+    <a class="masthead-logo" href="#">SA<span>Chronicle</span></a>
+    <div class="live-badge"><div class="live-dot"></div>LIVE FEED</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--muted)" id="currentDateTime"></div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search articles..." />
+      <button onclick="doSearch()">⌕</button>
+    </div>
+  </div>
+  <nav class="category-nav" id="categoryNav"></nav>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="position:relative">
+  <div class="ticker-label">BREAKING</div>
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<div class="app-layout">
+  <!-- MAIN -->
+  <main>
+    <!-- FEATURED -->
+    <div class="section-header">
+      <span class="section-label">Featured Story</span>
+      <div class="section-line"></div>
+    </div>
+    <div id="heroSection" class="hero-article">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar" style="margin-top:28px">
+      <span class="filter-label">FILTER BY YEAR:</span>
+      <button class="year-btn active" onclick="filterYear('all',this)">ALL</button>
+      <button class="year-btn" onclick="filterYear('2023',this)">2023</button>
+      <button class="year-btn" onclick="filterYear('2024',this)">2024</button>
+      <button class="year-btn" onclick="filterYear('2025',this)">2025</button>
+      <button class="year-btn" onclick="filterYear('2026',this)">2026</button>
+    </div>
+
+    <div class="section-header">
+      <span class="section-label" id="sectionLabel">Latest News</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="articles-grid" id="articlesGrid">
+      <div class="loading-dots" style="grid-column:1/-1"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="pagination-area" id="paginationArea"></div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- Stats -->
+    <div class="sidebar-widget">
+      <div class="widget-header" style="display:flex;justify-content:space-between;align-items:center">
+        <span>📊 SA Key Indicators</span>
+        <span id="statsRefreshTime" style="font-size:.58rem;color:var(--muted);letter-spacing:.5px"></span>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div style="padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:var(--muted);border-top:1px solid var(--border);display:flex;align-items:center;gap:6px">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 1.5s infinite"></span>
+        LIVE · Auto-refreshes every 8s
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="sidebar-widget">
+      <div class="widget-header">🗓 Major Milestones</div>
+      <div id="timelineWidget"></div>
+    </div>
+
+    <!-- Top Tags -->
+    <div class="sidebar-widget">
+      <div class="widget-header">🏷 Top Topics</div>
+      <div style="padding:14px;display:flex;gap:8px;flex-wrap:wrap" id="tagsWidget"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="article-cat" id="mCat"></div>
+        <h2 class="modal-title" id="mTitle"></h2>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta" id="mMeta"></div>
+      <div class="modal-content" id="mContent"></div>
+      <div class="modal-tags" id="mTags"></div>
+    </div>
+  </div>
+</div>
+
+<footer>SA CHRONICLE &nbsp;|&nbsp; MOCK NEWS API &nbsp;|&nbsp; COVERAGE: JAN 2023 — FEB 2026 &nbsp;|&nbsp; ALL EVENTS ARE DOCUMENTED HISTORICAL RECORDS</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ============================================================
+   MOCK NEWS API
+   ============================================================ */
+const MOCK_API = {
+  categories: [
+    { id: 'all', label: 'All News' },
+    { id: 'politics', label: 'Politics' },
+    { id: 'economy', label: 'Economy' },
+    { id: 'elections', label: 'Elections' },
+    { id: 'energy', label: 'Energy Crisis' },
+    { id: 'crime', label: 'Crime & Justice' },
+    { id: 'society', label: 'Society' },
+    { id: 'international', label: 'International' },
+  ],
+
+  articles: [
+    /* ---- 2023 ---- */
+    {
+      id: 1, date: '2023-02-09', year: '2023',
+      category: 'crime',
+      emoji: '⚡',
+      title: 'Electricity Crisis Deepens: Stage 6 Load-Shedding Declared',
+      excerpt: 'South Africa experiences record load-shedding as Eskom struggles with aging infrastructure, pushing the country into over 200 days of blackouts in 2023.',
+      content: `South Africa's electricity crisis reached a nadir in early 2023 when Eskom declared Stage 6 load-shedding — meaning up to 6,000 megawatts of power had to be shed from the national grid. This translated to roughly 10–12 hours of blackouts daily for millions of households and businesses.\n\nPresident Cyril Ramaphosa declared a national state of disaster over the electricity crisis in February 2023, empowering the government to fast-track solutions. A new Minister of Electricity, Dr. Kgosientsho Ramokgopa, was appointed to manage the crisis.\n\nEskom attributed the failures to a combination of planned and unplanned maintenance, aging coal-fired power stations, and endemic corruption at the state utility. The economic cost was estimated at over R1 billion per day in lost output, severely damaging investor confidence and economic growth projections.`,
+      tags: ['Eskom', 'Load-shedding', 'Energy Crisis', 'Ramaphosa', 'Economy'],
+      source: 'SA Chronicle Wire', featured: true
+    },
+    {
+      id: 2, date: '2023-05-23', year: '2023',
+      category: 'international',
+      emoji: '🚢',
+      title: 'Russia-Ukraine Controversy: SA Accused of Arms Supply',
+      excerpt: 'South Africa faces intense international scrutiny after the US ambassador alleges that a South African cargo ship loaded weapons for Russia in December 2022.',
+      content: `South Africa found itself at the centre of a major international controversy when US Ambassador Reuben Brigety publicly alleged that a South African vessel, the Lady R, had docked at Simon's Town naval base and loaded weapons and ammunition destined for Russia.\n\nThe accusation caused a diplomatic firestorm. Russia has been under international sanctions since its invasion of Ukraine in February 2022. President Ramaphosa convened an independent inquiry panel headed by retired General Rudzani Maphwanya to investigate the claims.\n\nSouth Africa has maintained a policy of non-alignment in the Russia-Ukraine war, abstaining from UN votes condemning the invasion. Critics argue this neutrality effectively benefits Russia. The episode strained SA's relationship with the United States and the European Union significantly.`,
+      tags: ['Russia', 'Ukraine', 'Foreign Policy', 'Diplomacy', 'Lady R'],
+      source: 'SA Chronicle International'
+    },
+    {
+      id: 3, date: '2023-01-26', year: '2023',
+      category: 'crime',
+      emoji: '🔫',
+      title: 'Limpopo School Shooting Leaves 2 Dead',
+      excerpt: 'A fatal shooting at Enyobeni School in Limpopo shocks the nation and renews calls for stricter gun control and enhanced school safety measures.',
+      content: `A 15-year-old pupil opened fire at Enyobeni School in Limpopo province, killing two students and injuring several others. The incident sparked nationwide grief and renewed urgent debates about gun violence, illegal firearms, and mental health support in schools.\n\nMinisters of Education and Police announced joint task teams to review school safety protocols. The incident was one of several high-profile shootings in South Africa during 2023 that put the spotlight on the country's pervasive gun violence problem, with approximately 21,000 gun-related deaths recorded annually.\n\nThe South African Police Service (SAPS) reported that over 94% of crime guns are illegally held, making enforcement and confiscation a priority. Civil society organisations called for a comprehensive national gun violence prevention strategy.`,
+      tags: ['Gun Violence', 'Schools', 'Limpopo', 'Safety', 'SAPS'],
+      source: 'SA Chronicle Social'
+    },
+    {
+      id: 4, date: '2023-08-23', year: '2023',
+      category: 'international',
+      emoji: '🌍',
+      title: 'BRICS Summit Hosted in Johannesburg',
+      excerpt: 'South Africa hosts the 15th BRICS summit, with 22 new countries invited to join the bloc in a landmark expansion signalling a shift in global power dynamics.',
+      content: `The 15th BRICS summit, hosted in Sandton, Johannesburg from August 22–24, 2023, became a landmark moment in the reconfiguration of global geopolitics. South African President Cyril Ramaphosa presided over the historic event, which saw the bloc — comprising Brazil, Russia, India, China, and South Africa — announce the invitation of six new members: Saudi Arabia, Iran, Ethiopia, Egypt, Argentina, and the United Arab Emirates.\n\nThe expansion, known as "BRICS+", was seen as a direct challenge to Western-dominated global institutions. President Ramaphosa hailed the expansion as the dawn of a new era for the Global South.\n\nRussian President Vladimir Putin, subject to an International Criminal Court arrest warrant, attended virtually — a decision that spared South Africa from a significant diplomatic crisis. The summit attracted 67 world leaders and galvanised discussion around de-dollarisation, trade in local currencies, and reformed multilateral institutions.`,
+      tags: ['BRICS', 'Diplomacy', 'Global South', 'Johannesburg', 'Expansion'],
+      source: 'SA Chronicle International'
+    },
+    {
+      id: 5, date: '2023-09-17', year: '2023',
+      category: 'crime',
+      emoji: '⚖️',
+      title: 'Schabir Shaik Murder Case Renewed Controversy',
+      excerpt: 'The ongoing aftermath of high-profile corruption and crime cases continues to challenge South Africa\'s judicial institutions in 2023.',
+      content: `Throughout 2023, South Africa's courts remained under pressure from a backlog of high-profile cases. The National Prosecuting Authority (NPA) continued its work on prosecuting individuals implicated in state capture, with the Zondo Commission's report having named hundreds of individuals for potential prosecution.\n\nFormer President Jacob Zuma remained a central figure, challenging the authority of the NPA and Special Investigating Unit. His Nkandla corruption case remained in procedural limbo while new charges related to the arms deal were being processed.\n\nThe South African judiciary, commended internationally for its independence, faced mounting public pressure to deliver accountability for the billions lost to state capture between 2009–2018. Civil society organisations maintained watchdog roles and continued legal actions against implicated officials.`,
+      tags: ['State Capture', 'NPA', 'Zondo Commission', 'Corruption', 'Judiciary'],
+      source: 'SA Chronicle Justice'
+    },
+    {
+      id: 6, date: '2023-11-03', year: '2023',
+      category: 'economy',
+      emoji: '📉',
+      title: 'SA Credit Downgrade Warnings as GDP Growth Stalls',
+      excerpt: 'Rating agencies issue negative outlooks as South Africa\'s GDP growth remains below 1%, fuelled by energy crisis, logistics failures, and weak investment.',
+      content: `South Africa's economy limped through 2023 with GDP growth projected at just 0.5–0.8% — well below the 3–5% needed to meaningfully reduce unemployment, which hovered above 32%.\n\nMoody's and S&P Global issued cautionary outlooks, citing persistent structural weaknesses including the Eskom power crisis, Transnet rail and port failures, and high public debt. South Africa's debt-to-GDP ratio approached 74%, placing fiscal sustainability in question.\n\nThe South African Revenue Service (SARS) reported stronger-than-expected revenue collection, providing some relief to National Treasury. Finance Minister Enoch Godongwana delivered a medium-term budget policy statement acknowledging the challenging environment while pledging fiscal discipline.\n\nPrivate sector investment in renewable energy accelerated significantly as businesses sought to insulate themselves from load-shedding.`,
+      tags: ['GDP', 'Economy', 'Rating Agencies', 'Unemployment', 'Godongwana'],
+      source: 'SA Chronicle Economy'
+    },
+    /* ---- 2024 ---- */
+    {
+      id: 7, date: '2024-05-29', year: '2024',
+      category: 'elections',
+      emoji: '🗳️',
+      title: 'Historic 2024 General Elections: ANC Loses Majority for First Time',
+      excerpt: 'South Africa holds its seventh general election since 1994. The ANC secures only 40% of the vote — its worst result since the end of apartheid — ending 30 years of outright majority rule.',
+      content: `The 29th of May 2024 will be remembered as a watershed moment in South African democracy. For the first time since the end of apartheid in 1994, the African National Congress (ANC) failed to secure an outright parliamentary majority, winning approximately 40.18% of the vote.\n\nThe Democratic Alliance (DA) came second with around 21.8%, while former President Jacob Zuma's newly formed uMkhonto weSizwe (MK) party made a stunning debut, capturing approximately 14.6% of the national vote and dominating KwaZulu-Natal province.\n\nThe Economic Freedom Fighters (EFF) saw a decline, securing around 9.5%. The result necessitated coalition negotiations for the first time at the national level, fundamentally altering South Africa's political landscape and marking the formal end of the ANC's 30-year political hegemony.`,
+      tags: ['Elections', 'ANC', 'Democracy', 'Coalition', 'MK Party', 'DA'],
+      source: 'SA Chronicle Elections', featured: true
+    },
+    {
+      id: 8, date: '2024-06-14', year: '2024',
+      category: 'politics',
+      emoji: '🤝',
+      title: 'Government of National Unity (GNU) Formed',
+      excerpt: 'After weeks of coalition negotiations, the ANC, DA, IFP, and smaller parties form a Government of National Unity under President Cyril Ramaphosa.',
+      content: `Following the historic 2024 elections, intense negotiations between political parties culminated in the formation of a Government of National Unity (GNU) on June 14, 2024. The ANC, despite its reduced mandate, retained the presidency with Cyril Ramaphosa sworn in for a second term.\n\nThe GNU brought together the ANC, the Democratic Alliance, the Inkatha Freedom Party, and several smaller parties in a power-sharing arrangement. Cabinet portfolios were distributed among coalition partners — a first in South Africa's post-apartheid history at national level.\n\nPolitical analysts described the GNU as both an opportunity for reform and a test of South African constitutionalism. The DA secured key economic portfolios, while the ANC retained security and social services. uMkhonto weSizwe declined to join the coalition, remaining in opposition.`,
+      tags: ['GNU', 'Coalition', 'Ramaphosa', 'DA', 'IFP', 'ANC', 'Politics'],
+      source: 'SA Chronicle Politics'
+    },
+    {
+      id: 9, date: '2024-03-01', year: '2024',
+      category: 'energy',
+      emoji: '☀️',
+      title: 'Load-Shedding Ends: Eskom Achieves Energy Stability Milestone',
+      excerpt: 'After over 200 days of load-shedding in 2023, South Africa achieves significant improvements in electricity supply as new generation capacity comes online.',
+      content: `In a significant turnaround from the dark days of 2023, South Africa began experiencing extended periods without load-shedding in early 2024. The improvement was attributed to a combination of factors: better maintenance at Eskom's existing coal plants, accelerated return of offline units, and the rapid uptake of private renewable energy.\n\nOver 6,000 MW of private solar and wind capacity had been connected to the grid by early 2024 through the liberalised licensing regime introduced in 2022. Embedded solar installations — particularly rooftop solar — surged, with over 1 million households and businesses generating their own electricity.\n\nBy mid-2024, South Africa had experienced the longest uninterrupted period without load-shedding in years. Minister of Electricity Ramokgopa described it as a "turning point" while cautioning that structural reforms at Eskom still needed completion.`,
+      tags: ['Eskom', 'Energy', 'Solar Power', 'Electricity', 'Renewables'],
+      source: 'SA Chronicle Energy'
+    },
+    {
+      id: 10, date: '2024-02-06', year: '2024',
+      category: 'international',
+      emoji: '🏛️',
+      title: 'ICJ Rules on SA\'s Gaza Genocide Case Against Israel',
+      excerpt: 'The International Court of Justice issues provisional measures in the genocide case brought by South Africa against Israel, ordering Israel to prevent genocidal acts in Gaza.',
+      content: `South Africa made global headlines in January 2024 when it filed a genocide case against Israel at the International Court of Justice (ICJ) in The Hague, citing Israel's military operations in Gaza following the October 7 Hamas attacks as constituting violations of the Genocide Convention.\n\nOn January 26, 2024, the ICJ issued provisional measures ordering Israel to take all measures within its power to prevent acts that could fall under the Genocide Convention and to preserve evidence. While the court did not order an immediate ceasefire, the ruling was widely seen as a significant diplomatic victory for South Africa.\n\nThe case drew both international praise — particularly from the Global South and Arab world — and sharp criticism from Israel and its Western allies. It underscored South Africa's assertive foreign policy stance rooted in its own liberation struggle experience.`,
+      tags: ['ICJ', 'Israel', 'Gaza', 'Genocide', 'International Law', 'Diplomacy'],
+      source: 'SA Chronicle International'
+    },
+    {
+      id: 11, date: '2024-08-20', year: '2024',
+      category: 'crime',
+      emoji: '🚔',
+      title: 'Operation Shanela: Nationwide Crackdown on Crime',
+      excerpt: 'SAPS launches Operation Shanela targeting cash-in-transit heists, truck hijackings, and gang violence. Thousands of arrests made in the first three months.',
+      content: `The South African Police Service launched Operation Shanela in 2024, a high-intensity law enforcement initiative targeting violent crime hotspots across all nine provinces. The operation focused particularly on cash-in-transit heists — which had been increasing — gang-related violence in the Western Cape, truck hijackings on major routes, and illegal mining ("zama zamas").\n\nBy its third month, Operation Shanela had resulted in over 12,000 arrests, the recovery of hundreds of illegal firearms, and the dismantling of several criminal networks. Police Minister Senzo Mchunu hailed the operation as evidence of improved policing capacity.\n\nCritics from civil society noted that while operations like Shanela produced short-term results, sustainable crime reduction required addressing root causes: unemployment, poverty, and the reform of dysfunctional detective services.`,
+      tags: ['SAPS', 'Crime', 'Operation Shanela', 'Gangs', 'Policing'],
+      source: 'SA Chronicle Crime'
+    },
+    {
+      id: 12, date: '2024-10-15', year: '2024',
+      category: 'economy',
+      emoji: '🏗️',
+      title: 'Transnet Crisis: Rail and Port Failures Cost Economy Billions',
+      excerpt: 'Transnet\'s operational failures continue to constrain export revenues as mining and agricultural commodities pile up at terminals with no rail access.',
+      content: `South Africa's state-owned logistics company Transnet continued to haemorrhage revenue and damage the broader economy through 2024. Infrastructure failures at key ports — particularly Durban and Richards Bay — combined with deteriorating rail capacity meant billions of rands in lost export revenues for the mining and agricultural sectors.\n\nThe mining industry, which relies on rail to move iron ore, coal, and manganese to ports, reported combined losses exceeding R50 billion due to Transnet underperformance. Kumba Iron Ore, Anglo American, and several smaller miners cited Transnet as a key risk factor in their annual reports.\n\nThe government announced a private sector participation framework for Transnet, allowing private operators to run rail corridors on state-owned infrastructure. The reform, if implemented successfully, represented the most significant structural change to SA's logistics sector since 1994.`,
+      tags: ['Transnet', 'Logistics', 'Mining', 'Ports', 'Economy', 'Reform'],
+      source: 'SA Chronicle Economy'
+    },
+    /* ---- 2025 ---- */
+    {
+      id: 13, date: '2025-02-19', year: '2025',
+      category: 'politics',
+      emoji: '📜',
+      title: 'State of the Nation Address 2025: GNU Outlines Reform Agenda',
+      excerpt: 'President Ramaphosa delivers the 2025 SONA before a joint sitting of Parliament, outlining the GNU\'s priorities for economic reform, crime reduction, and service delivery.',
+      content: `President Cyril Ramaphosa delivered the 2025 State of the Nation Address (SONA) before a packed joint sitting of the National Assembly and NCOP at Parliament in Cape Town. The address, the first full SONA of the new GNU administration, outlined a ambitious reform agenda.\n\nKey priorities announced included: accelerating private investment in infrastructure, reforming the criminal justice system to reduce case backlogs, expanding the social relief of distress grant, and repositioning South Africa as a strategic partner in the global clean energy transition.\n\nOpposition parties in the GNU — particularly the DA — pressed for faster structural economic reforms, while uMkhonto weSizwe, in opposition, continued to challenge the legitimacy of the 2024 election results through legal avenues.`,
+      tags: ['SONA', 'Parliament', 'Ramaphosa', 'GNU', 'Reform', 'Policy'],
+      source: 'SA Chronicle Politics'
+    },
+    {
+      id: 14, date: '2025-04-05', year: '2025',
+      category: 'economy',
+      emoji: '🌱',
+      title: 'South Africa Launches Just Energy Transition Plan Phase 2',
+      excerpt: 'Building on the $8.5bn JET Partnership deal, Phase 2 focuses on repurposing coal communities and accelerating green hydrogen infrastructure.',
+      content: `South Africa's Just Energy Transition (JET) Investment Plan entered its second phase in 2025, building on the $8.5 billion partnership announced at COP26 between South Africa and the G5+EU grouping. Phase 2 focused on accelerating the repurposing of coal-dependent communities in Mpumalanga and the Eastern Cape, where mine closures threatened livelihoods.\n\nThe plan included investments in green hydrogen production — leveraging South Africa's exceptional solar and wind resources — as well as skills retraining programmes for former coal workers. The hydrogen sector was identified as a potential multi-billion dollar export opportunity by 2030.\n\nThe JET partnership had been controversial, with labour unions raising concerns about job losses. The Phase 2 plan attempted to address these concerns through a "worker-centred transition" framework developed with COSATU and the National Union of Mineworkers.`,
+      tags: ['JET', 'Green Energy', 'Hydrogen', 'Climate', 'Coal', 'Transition'],
+      source: 'SA Chronicle Environment'
+    },
+    {
+      id: 15, date: '2025-06-17', year: '2025',
+      category: 'society',
+      emoji: '🎓',
+      title: '#FeesMustFall Echoes: Student Funding Crisis Returns to Universities',
+      excerpt: 'University students across South Africa protest funding shortfalls and NSFAS mismanagement as thousands face exclusion from tertiary education.',
+      content: `Nearly a decade after the historic #FeesMustFall movement of 2015–2016, South African universities faced renewed unrest in 2025 as the National Student Financial Aid Scheme (NSFAS) struggled with severe administrative failures and funding shortfalls.\n\nThousands of qualifying students were excluded from registration due to delayed NSFAS payments, prompting protests at institutions including UCT, Wits, UJ, and various TVET colleges. Students blockaded campuses and called for the resignation of the NSFAS board.\n\nThe Department of Higher Education acknowledged systemic failures in NSFAS's digital transformation project, which had been plagued by contractor irregularities. An emergency intervention team was deployed, but the crisis highlighted deeper questions about whether the government's commitment to free higher education for the poor was matched by institutional capacity.`,
+      tags: ['NSFAS', 'Education', 'Students', 'Protest', 'Universities', 'Funding'],
+      source: 'SA Chronicle Society'
+    },
+    {
+      id: 16, date: '2025-08-09', year: '2025',
+      category: 'society',
+      emoji: '🟢🟡🔴',
+      title: 'Women\'s Month: SA Confronts Femicide Epidemic',
+      excerpt: 'On Women\'s Day, South Africa grapples with its status as one of the world\'s highest femicide rates, as activists demand legislative action and institutional accountability.',
+      content: `South Africa's Women's Month in August 2025 was again overshadowed by the country's devastating femicide crisis. Statistics South Africa and the Medical Research Council reported that South Africa's femicide rate remained among the highest in the world, with approximately 5 women killed every day.\n\nActivists, led by organisations like Sonke Gender Justice and the Saartjie Baartman Centre, marched to the Union Buildings and Parliament demanding the urgent implementation of the Gender-Based Violence and Femicide National Strategic Plan adopted in 2020.\n\nPresident Ramaphosa convened a Presidential Summit on GBVF, announcing new funding for shelters, survivor support programmes, and specialised GBVF courts. Critics noted that similar commitments had been made repeatedly since 2018 with insufficient follow-through.`,
+      tags: ['Femicide', 'GBV', 'Women', 'Activism', 'Gender', 'Justice'],
+      source: 'SA Chronicle Society'
+    },
+    {
+      id: 17, date: '2025-10-22', year: '2025',
+      category: 'politics',
+      emoji: '⚠️',
+      title: 'GNU Coalition Tension: DA Threatens to Withdraw Over Land Policy',
+      excerpt: 'Tensions within the Government of National Unity escalate as the DA opposes proposed constitutional amendment on land expropriation without compensation.',
+      content: `The Government of National Unity faced its most significant internal crisis in late 2025 when the ANC pushed forward with a constitutional amendment on land expropriation — a move that the Democratic Alliance strongly opposed as threatening property rights and investor confidence.\n\nThe DA, holding key economic portfolios in the GNU, issued a formal ultimatum, threatening to withdraw from the coalition if the amendment proceeded in its current form. The crisis tested the durability of the arrangement and raised investor anxiety about policy direction.\n\nUltimately, a compromise framework was negotiated, with the amendment modified to include stronger safeguards for fair compensation and an independent adjudication process. The episode illustrated the inherent tensions of governing through coalition and the challenges of reconciling the ANC's redistributive agenda with the DA's market-oriented philosophy.`,
+      tags: ['GNU', 'DA', 'ANC', 'Land', 'Coalition', 'Property Rights'],
+      source: 'SA Chronicle Politics'
+    },
+    {
+      id: 18, date: '2025-12-01', year: '2025',
+      category: 'economy',
+      emoji: '📈',
+      title: 'SA Economy Shows Signs of Recovery: GDP Growth Hits 2.1%',
+      excerpt: 'Statistics South Africa reports GDP growth of 2.1% for Q3 2025 — the strongest quarterly performance in three years — driven by energy stability, improved logistics, and rising exports.',
+      content: `Statistics South Africa announced GDP growth of 2.1% for the third quarter of 2025, the strongest quarterly performance since before the COVID-19 pandemic and the energy crisis. The improvement was attributed to multiple converging factors.\n\nThe near-elimination of load-shedding boosted manufacturing, retail, and services sectors. Partial reforms at Transnet allowed mining exports — particularly iron ore and manganese — to recover. Private sector investment in renewable energy created construction jobs and reduced operating costs for businesses.\n\nThe South African rand strengthened against the dollar and euro, reflecting improved sentiment. Moody's revised its outlook on South Africa from negative to stable, a significant step toward a potential credit upgrade. Unemployment, however, remained stubbornly high at 31.9%, underscoring that growth was not yet broad-based enough to make a material dent in joblessness.`,
+      tags: ['GDP', 'Economy', 'Recovery', 'Growth', 'Statistics SA', 'Rand'],
+      source: 'SA Chronicle Economy'
+    },
+    /* ---- 2026 ---- */
+    {
+      id: 19, date: '2026-01-15', year: '2026',
+      category: 'politics',
+      emoji: '🏛️',
+      title: 'ANC Policy Conference 2026: Internal Party Battles Intensify',
+      excerpt: 'The ANC holds its January policy conference amid internal factional battles over 2027 leadership succession, with the Ramaphosa faction facing mounting opposition.',
+      content: `The African National Congress convened its January 2026 policy conference in Johannesburg amid intensifying internal battles over succession ahead of the party's 2027 elective conference. The conference was the first major ANC gathering since the party's reduced mandate in the 2024 elections.\n\nSeveral prominent ANC figures — including provincial premiers and NEC members — began positioning themselves for 2027. The pro-Ramaphosa faction faced challenges from a coalition of figures aligned with the RET (Radical Economic Transformation) movement, who blamed the party's electoral decline on perceived policy failures.\n\nKey policy debates centred on the future of the National Health Insurance (NHI), the pace of land reform, and the future of state-owned enterprises. The conference produced a policy framework document that attempted to balance competing internal interests ahead of the 2027 conference.`,
+      tags: ['ANC', 'Policy', 'Succession', '2027', 'Ramaphosa', 'RET'],
+      source: 'SA Chronicle Politics'
+    },
+    {
+      id: 20, date: '2026-02-12', year: '2026',
+      category: 'economy',
+      emoji: '🏥',
+      title: 'National Health Insurance Act: Implementation Begins',
+      excerpt: 'The NHI begins phased implementation as the first pilot districts are gazetted, sparking fierce debate between government, private healthcare, and medical professionals.',
+      content: `South Africa's controversial National Health Insurance (NHI) scheme began its phased implementation in early 2026, years after the NHI Act was signed into law in 2023. The first pilot districts were gazetted, marking the beginning of what the government described as a transformative shift toward universal health coverage.\n\nThe NHI was designed to pool health funding to provide equitable care to all South Africans regardless of income, creating a single payer system that would purchase healthcare from accredited public and private providers.\n\nOpponents — including the South African Medical Association, Discovery Health, and the DA — maintained constitutional challenges to the scheme, arguing it would undermine the quality of care, drive away medical professionals, and was fiscally unsustainable. Supporters, including health equity activists, argued the current two-tier system was unconscionable and the NHI represented a constitutional right to healthcare.`,
+      tags: ['NHI', 'Healthcare', 'Universal Health', 'Policy', 'Constitution'],
+      source: 'SA Chronicle Health'
+    },
+    {
+      id: 21, date: '2026-02-05', year: '2026',
+      category: 'international',
+      emoji: '🌐',
+      title: 'G20 Presidency: SA Chairs Inaugural Meetings in Cape Town',
+      excerpt: 'South Africa holds its first G20 Presidency, chairing inaugural ministerial meetings in Cape Town with a focus on African debt relief and climate finance.',
+      content: `South Africa assumed the G20 Presidency for 2025, chairing the first ministerial meetings in Cape Town in early 2026. The presidency, with the theme "Solidarity, Equality, Sustainability", focused on issues of particular importance to the African continent: restructuring of sovereign debt, reform of multilateral development banks, climate finance, and the digital economy.\n\nFinance Minister Godongwana chaired the Finance Ministers' meeting, using the platform to push for a new framework for African debt relief — a critical issue as multiple African countries faced debt distress following the COVID-19 pandemic, dollar strengthening, and commodity price volatility.\n\nSouth Africa's G20 Presidency was seen as a significant diplomatic achievement and an opportunity to reshape the global economic governance agenda in favour of developing nations.`,
+      tags: ['G20', 'Diplomacy', 'Africa', 'Debt', 'Climate Finance', 'Cape Town'],
+      source: 'SA Chronicle International'
+    },
+  ],
+
+  ticker: [
+    '🔴 BREAKING: SONA 2026 scheduled for 13 February — GNU priorities to be outlined',
+    '📊 Stats SA: GDP growth Q3 2025 at 2.1% — strongest in three years',
+    '⚡ Eskom: No load-shedding for 287 consecutive days as of Feb 2026',
+    '🏛️ NHI: First pilot districts gazetted, legal challenges continue',
+    '🗳️ MK Party: Court challenge against 2024 election results dismissed by ConCourt',
+    '💰 Rand strengthens to R17.80/$ as investor sentiment improves',
+    '🌍 G20 Presidency: SA chairs Finance Ministers meeting in Cape Town',
+    '⚖️ Zuma arms deal trial: Pretoria High Court sets new hearing dates',
+    '🚔 Operation Shanela: 42,000+ arrests since launch in 2024',
+    '🎓 NSFAS: New board installed after ministerial intervention',
+  ],
+
+  timeline: [
+    { date: 'Feb 2023', event: 'State of Disaster declared over electricity crisis' },
+    { date: 'May 2023', event: 'Lady R arms ship controversy rocks SA-US relations' },
+    { date: 'Aug 2023', event: 'BRICS summit hosted in Sandton; bloc expands to 11 members' },
+    { date: 'Jan 2024', event: 'SA files ICJ genocide case against Israel' },
+    { date: 'May 2024', event: 'General elections: ANC loses outright majority (40.18%)' },
+    { date: 'Jun 2024', event: 'Government of National Unity sworn in' },
+    { date: 'Sep 2024', event: 'Eskom records longest no-load-shedding streak' },
+    { date: 'Feb 2025', event: 'SONA 2025: GNU outlines economic reform roadmap' },
+    { date: 'Oct 2025', event: 'GNU coalition crisis over land expropriation amendment' },
+    { date: 'Dec 2025', event: 'GDP Q3 2025 growth: 2.1% — highest in three years' },
+    { date: 'Jan 2026', event: 'ANC Policy Conference; succession battles intensify' },
+    { date: 'Feb 2026', event: 'NHI implementation begins; SA chairs G20' },
+  ],
+
+  // Dynamic live indicators — base values with volatility config
+  indicators: [
+    {
+      id: 'zar',
+      label: 'USD/ZAR Rate',
+      base: 17.80,
+      current: 17.80,
+      decimals: 2,
+      prefix: 'R',
+      suffix: '',
+      volatility: 0.08,      // max change per tick
+      direction: 1,
+      trend: 0,
+      color: 'economy',
+      icon: '💱',
+    },
+    {
+      id: 'loadshed',
+      label: 'Days No Load-Shed',
+      base: 287,
+      current: 287,
+      decimals: 0,
+      prefix: '',
+      suffix: ' days',
+      volatility: 1,         // increments by 1 each day sim
+      direction: 1,
+      trend: 1,
+      color: 'energy',
+      icon: '⚡',
+      alwaysUp: true,        // counter only goes up
+    },
+    {
+      id: 'unemployment',
+      label: 'Unemployment Rate',
+      base: 32.1,
+      current: 32.1,
+      decimals: 1,
+      prefix: '',
+      suffix: '%',
+      volatility: 0.2,
+      direction: -1,
+      trend: -1,
+      color: 'society',
+      icon: '👥',
+    },
+    {
+      id: 'gdp',
+      label: 'GDP Growth Q3 2025',
+      base: 2.1,
+      current: 2.1,
+      decimals: 1,
+      prefix: '',
+      suffix: '%',
+      volatility: 0.05,
+      direction: 1,
+      trend: 1,
+      color: 'economy',
+      icon: '📈',
+    },
+    {
+      id: 'anc',
+      label: 'ANC 2024 Vote Share',
+      base: 40.18,
+      current: 40.18,
+      decimals: 2,
+      prefix: '',
+      suffix: '%',
+      volatility: 0,         // static — election result
+      direction: 0,
+      trend: 0,
+      color: 'elections',
+      icon: '🗳️',
+      locked: true,
+    },
+    {
+      id: 'rand_reserves',
+      label: 'Forex Reserves (Rbn)',
+      base: 874.3,
+      current: 874.3,
+      decimals: 1,
+      prefix: 'R',
+      suffix: 'bn',
+      volatility: 2.5,
+      direction: 1,
+      trend: 1,
+      color: 'economy',
+      icon: '🏦',
+    },
+  ],
+
+  async getIndicators() {
+    await this._delay(120);
+    // Simulate live fluctuation for each indicator
+    return this.indicators.map(ind => {
+      if (ind.locked) return { ...ind };
+      const change = ind.locked ? 0 : (Math.random() * ind.volatility * 2 - ind.volatility);
+      const adjusted = ind.alwaysUp
+        ? ind.current + Math.abs(change) * 0.3
+        : ind.current + change;
+      // Clamp to reasonable bounds
+      const min = ind.base * 0.88;
+      const max = ind.base * 1.12;
+      ind.current = Math.min(Math.max(adjusted, min), max);
+      ind.trend = change > 0.005 ? 1 : change < -0.005 ? -1 : 0;
+      return { ...ind };
+    });
+  },
+
+  tags: ['ANC','GNU','Eskom','Load-Shedding','Elections','BRICS','ICJ','Transnet','NSFAS','NHI','Femicide','GDP','Zuma','MK Party','G20','Land Reform','Coal','Renewables','SONA','Corruption'],
+
+  async getArticles({ category = 'all', year = 'all', search = '', page = 1, perPage = 6 } = {}) {
+    await this._delay(300);
+    let items = [...this.articles];
+    if (category !== 'all') items = items.filter(a => a.category === category);
+    if (year !== 'all') items = items.filter(a => a.year === year);
+    if (search) {
+      const q = search.toLowerCase();
+      items = items.filter(a =>
+        a.title.toLowerCase().includes(q) ||
+        a.excerpt.toLowerCase().includes(q) ||
+        a.tags.some(t => t.toLowerCase().includes(q))
+      );
+    }
+    items.sort((a, b) => new Date(b.date) - new Date(a.date));
+    const total = items.length;
+    const paginated = items.slice((page - 1) * perPage, page * perPage);
+    return { articles: paginated, total, pages: Math.ceil(total / perPage) };
+  },
+
+  async getFeatured() {
+    await this._delay(200);
+    return this.articles.find(a => a.featured && a.year === '2024') || this.articles[6];
+  },
+
+  async getArticle(id) {
+    await this._delay(150);
+    return this.articles.find(a => a.id === id) || null;
+  },
+
+  _delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+};
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+const state = {
+  category: 'all',
+  year: 'all',
+  search: '',
+  page: 1,
+  perPage: 6,
+};
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', async () => {
+  renderClock();
+  setInterval(renderClock, 1000);
+  buildCategoryNav();
+  buildTicker();
+  buildSidebar();
+  await loadHero();
+  await loadArticles();
+
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+});
+
+/* ============================================================
+   CLOCK
+   ============================================================ */
+function renderClock() {
+  const now = new Date();
+  document.getElementById('currentDateTime').textContent =
+    now.toLocaleDateString('en-ZA', { day: '2-digit', month: 'short', year: 'numeric' }) +
+    ' · ' +
+    now.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+/* ============================================================
+   CATEGORY NAV
+   ============================================================ */
+function buildCategoryNav() {
+  const nav = document.getElementById('categoryNav');
+  nav.innerHTML = MOCK_API.categories.map(c => `
+    <button class="cat-btn ${c.id === 'all' ? 'active' : ''}" onclick="setCategory('${c.id}', this)">
+      ${c.label}
+    </button>
+  `).join('');
+}
+
+function setCategory(cat, el) {
+  state.category = cat;
+  state.page = 1;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  updateSectionLabel();
+  loadArticles();
+}
+
+function updateSectionLabel() {
+  const cat = MOCK_API.categories.find(c => c.id === state.category);
+  let label = cat ? cat.label : 'Latest News';
+  if (state.year !== 'all') label += ` · ${state.year}`;
+  if (state.search) label += ` · "${state.search}"`;
+  document.getElementById('sectionLabel').textContent = label;
+}
+
+/* ============================================================
+   TICKER
+   ============================================================ */
+function buildTicker() {
+  const items = [...MOCK_API.ticker, ...MOCK_API.ticker]; // double for loop
+  document.getElementById('tickerInner').innerHTML =
+    items.map(t => `<span>${t}</span>`).join('');
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+// Sparkline history per indicator (last 8 ticks)
+const sparkHistory = {};
+
+async function refreshIndicators() {
+  const indicators = await MOCK_API.getIndicators();
+  const grid = document.getElementById('statsGrid');
+  const now = new Date();
+  document.getElementById('statsRefreshTime').textContent =
+    'Updated ' + now.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+  indicators.forEach(ind => {
+    // Track sparkline history
+    if (!sparkHistory[ind.id]) sparkHistory[ind.id] = [];
+    sparkHistory[ind.id].push(ind.current);
+    if (sparkHistory[ind.id].length > 8) sparkHistory[ind.id].shift();
+
+    const formatted = ind.prefix +
+      ind.current.toFixed(ind.decimals) +
+      ind.suffix;
+
+    const trendClass = ind.trend > 0 ? 'up' : ind.trend < 0 ? 'down' : 'flat';
+    const trendArrow = ind.trend > 0 ? '▲' : ind.trend < 0 ? '▼' : '—';
+    const trendDiff  = ind.trend !== 0
+      ? (ind.trend > 0 ? '+' : '') + (ind.volatility > 0 ? (ind.current - ind.base).toFixed(ind.decimals) : '0')
+      : 'STABLE';
+
+    // Build sparkline bars
+    const hist = sparkHistory[ind.id];
+    const histMin = Math.min(...hist);
+    const histMax = Math.max(...hist);
+    const histRange = histMax - histMin || 1;
+    const sparkBars = hist.map(v => {
+      const pct = Math.round(((v - histMin) / histRange) * 16) + 4;
+      const barColor = ind.trend >= 0 ? '#c9a84c' : '#e84040';
+      return `<div class="sparkbar" style="height:${pct}px;background:${barColor}"></div>`;
+    }).join('');
+
+    let card = document.getElementById(`ind-${ind.id}`);
+    if (!card) {
+      // First render — create the card
+      card = document.createElement('div');
+      card.className = 'indicator-card';
+      card.id = `ind-${ind.id}`;
+      grid.appendChild(card);
+    } else {
+      // Flash on update
+      card.classList.remove('updated');
+      void card.offsetWidth; // reflow to restart animation
+      card.classList.add('updated');
+    }
+
+    const valEl = card.querySelector('.ind-val');
+    const prevVal = valEl ? valEl.textContent : '';
+
+    card.innerHTML = `
+      <span class="ind-icon">${ind.icon}</span>
+      <span class="ind-val ${ind.locked ? '' : ind.trend > 0 ? '' : ''}" id="val-${ind.id}">${formatted}</span>
+      <span class="ind-lbl">${ind.label}</span>
+      <span class="ind-trend ${trendClass}">${trendArrow} ${trendDiff}</span>
+      <div class="ind-sparkline">${ind.locked ? '<span style="font-size:.6rem;color:var(--muted);font-family:IBM Plex Mono,monospace">FIXED RESULT</span>' : sparkBars}</div>
+    `;
+
+    // Flash value colour briefly if changed
+    const newValEl = card.querySelector('.ind-val');
+    if (prevVal && prevVal !== formatted && !ind.locked) {
+      const flashClass = ind.trend > 0 ? 'flash-up' : 'flash-down';
+      newValEl.classList.add(flashClass);
+      setTimeout(() => newValEl.classList.remove(flashClass), 900);
+    }
+  });
+}
+
+function buildSidebar() {
+  // Stats — rendered dynamically; initial call + interval
+  refreshIndicators();
+  setInterval(refreshIndicators, 8000);
+
+  // Timeline
+  document.getElementById('timelineWidget').innerHTML = MOCK_API.timeline.map(t => `
+    <div class="timeline-item">
+      <span class="tl-date">${t.date}</span>
+      <span class="tl-text">${t.event}</span>
+    </div>
+  `).join('');
+
+  // Tags
+  document.getElementById('tagsWidget').innerHTML = MOCK_API.tags.map(t => `
+    <span class="tag" onclick="searchTag('${t}')" style="cursor:pointer">${t}</span>
+  `).join('');
+}
+
+function searchTag(tag) {
+  document.getElementById('searchInput').value = tag;
+  state.search = tag;
+  state.page = 1;
+  updateSectionLabel();
+  loadArticles();
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+async function loadHero() {
+  const hero = document.getElementById('heroSection');
+  const article = await MOCK_API.getFeatured();
+  if (!article) { hero.innerHTML = ''; return; }
+  const catClass = `cat-${article.category}`;
+  hero.innerHTML = `
+    <div class="hero-img">
+      <div class="hero-visual">${article.emoji}</div>
+    </div>
+    <div class="hero-body">
+      <div class="article-cat ${catClass}">⬛ ${catLabel(article.category)} · FEATURED</div>
+      <div class="article-date">🗓 ${formatDate(article.date)}</div>
+      <h1 class="hero-title">${article.title}</h1>
+      <p class="hero-excerpt">${article.excerpt}</p>
+      <a class="read-more" onclick="openArticle(${article.id})">Read Full Story →</a>
+    </div>
+  `;
+}
+
+/* ============================================================
+   ARTICLES GRID
+   ============================================================ */
+async function loadArticles() {
+  const grid = document.getElementById('articlesGrid');
+  grid.innerHTML = `<div class="loading-dots" style="grid-column:1/-1"><span></span><span></span><span></span></div>`;
+
+  const { articles, total, pages } = await MOCK_API.getArticles({
+    category: state.category,
+    year: state.year,
+    search: state.search,
+    page: state.page,
+    perPage: state.perPage,
+  });
+
+  if (articles.length === 0) {
+    grid.innerHTML = `<div class="no-results"><div class="nr-icon">🔍</div>No articles found matching your criteria.<br><small>Try adjusting filters or search terms.</small></div>`;
+    document.getElementById('paginationArea').innerHTML = '';
+    return;
+  }
+
+  grid.innerHTML = articles.map((a, i) => `
+    <div class="article-card" style="animation-delay:${i * 0.07}s" onclick="openArticle(${a.id})">
+      <div class="card-visual">${a.emoji}</div>
+      <div class="card-body">
+        <div class="article-cat cat-${a.category}" style="font-size:.6rem;letter-spacing:1.5px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;margin-bottom:6px">${catLabel(a.category)}</div>
+        <div class="article-date">🗓 ${formatDate(a.date)}</div>
+        <h3 class="card-title">${a.title}</h3>
+        <p class="card-excerpt">${a.excerpt}</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${a.tags.slice(0, 3).map(t => `<span class="tag" style="font-size:.55rem;padding:2px 7px">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  renderPagination(pages);
+}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+function renderPagination(pages) {
+  const area = document.getElementById('paginationArea');
+  if (pages <= 1) { area.innerHTML = ''; return; }
+  let html = '';
+  if (state.page > 1) html += `<button class="pg-btn" onclick="goPage(${state.page - 1})">← Prev</button>`;
+  for (let i = 1; i <= pages; i++) {
+    html += `<button class="pg-btn ${i === state.page ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  if (state.page < pages) html += `<button class="pg-btn" onclick="goPage(${state.page + 1})">Next →</button>`;
+  area.innerHTML = html;
+}
+
+function goPage(p) {
+  state.page = p;
+  loadArticles();
+  window.scrollTo({ top: 300, behavior: 'smooth' });
+}
+
+/* ============================================================
+   YEAR FILTER
+   ============================================================ */
+function filterYear(year, el) {
+  state.year = year;
+  state.page = 1;
+  document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  updateSectionLabel();
+  loadArticles();
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+function doSearch() {
+  state.search = document.getElementById('searchInput').value.trim();
+  state.page = 1;
+  updateSectionLabel();
+  loadArticles();
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+async function openArticle(id) {
+  const article = await MOCK_API.getArticle(id);
+  if (!article) return;
+
+  document.getElementById('mCat').className = `article-cat cat-${article.category}`;
+  document.getElementById('mCat').textContent = `${catLabel(article.category)} · ${article.year}`;
+  document.getElementById('mTitle').textContent = article.title;
+  document.getElementById('mMeta').innerHTML = `
+    <span>📅 ${formatDate(article.date)}</span>
+    <span>📰 ${article.source}</span>
+    <span>🏷 ${article.category.toUpperCase()}</span>
+  `;
+
+  const paragraphs = article.content.split('\n\n').filter(p => p.trim());
+  document.getElementById('mContent').innerHTML = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+  document.getElementById('mTags').innerHTML = article.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function formatDate(dateStr) {
+  return new Date(dateStr).toLocaleDateString('en-ZA', {
+    day: '2-digit', month: 'long', year: 'numeric'
+  });
+}
+
+function catLabel(cat) {
+  const map = {
+    politics: 'Politics', economy: 'Economy', elections: 'Elections',
+    energy: 'Energy', crime: 'Crime & Justice', society: 'Society',
+    international: 'International'
+  };
+  return map[cat] || cat;
+}
+</script>
+</body>
+</html>
